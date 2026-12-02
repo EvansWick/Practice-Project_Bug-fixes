@@ -48,7 +48,7 @@
 - Дані користувачів:
 
   - для ролі buyer (він же customer):
-    - email: buyer@gmail.com
+    - email: +
     - password: buyer@gmail.com
   - для ролі creative (він же creator):
     - email: creative@gmail.com
