@@ -61,3 +61,8 @@ export const getContestById = data =>
       contestId: data.contestId,
     },
   });
+
+export const getCollection = () => {
+  console.log('Запит на сервер...');
+  return http.get('collections');
+};

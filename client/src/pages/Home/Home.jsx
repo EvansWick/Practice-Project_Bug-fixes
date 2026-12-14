@@ -8,10 +8,13 @@ import Footer from '../../components/Footer/Footer';
 import styles from './Home.module.sass';
 import carouselConstants from '../../carouselConstants';
 import Spinner from '../../components/Spinner/Spinner';
+import Collections from '../../components/Collections';
+import { getCollection } from '../../api/rest/restController';
 
 const Home = props => {
   const [index, setIndex] = useState(0);
   const [styleName, setStyle] = useState(styles.headline__static);
+  const [collectionsData, setCollectionsData] = useState([]);
   let timeout;
 
   useEffect(() => {
@@ -24,6 +27,20 @@ const Home = props => {
       clearInterval(timeout);
     };
   });
+
+  useEffect(() => {
+    const loadCollections = async () => {
+      try {
+        const { data } = await getCollection();
+        console.log('Collections: ', data);
+        setCollectionsData(data);
+      } catch (error) {
+        console.error('Failed to load collections:', error);
+      }
+    };
+
+    loadCollections();
+  }, []);
 
   const { isFetching } = props;
   const text =
@@ -55,6 +72,7 @@ const Home = props => {
                 </Link>
               </div>
             </div>
+            <Collections collectionsData={collectionsData} />
             <div className={styles.greyContainer}>
               <SlideBar
                 images={carouselConstants.mainSliderImages}
