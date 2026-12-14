@@ -4,6 +4,7 @@ import styles from './Collections.module.sass';
 import { Link } from 'react-router-dom/cjs/react-router-dom.min';
 
 function Collections (props) {
+    console.log(props);
   return (
     <div className={styles.container}>
       <div className={styles.collectionsContainer}>
