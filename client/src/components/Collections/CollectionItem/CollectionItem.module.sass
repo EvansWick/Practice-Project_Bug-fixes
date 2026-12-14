@@ -1,0 +1,49 @@
+.itemContainer
+  box-sizing: border-box
+  min-width: 0
+  height: 170px
+  padding: 20px 18px
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  border: 1px solid rgba(45, 45, 45, 0.06)
+  border-radius: 12px
+  text-align: center
+  box-shadow: 0 6px 18px rgba(27, 39, 51, 0.06)
+  transition: transform 0.2s ease, box-shadow 0.2s ease
+
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 12px 28px rgba(27, 39, 51, 0.12)
+
+.icon
+  width: 46px
+  height: 46px
+  margin-bottom: 14px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  border-radius: 50%
+  background: rgba(255, 255, 255, 0.72)
+  color: #3f4650
+  font-size: 20px
+
+.badge
+  font-size: 16px
+  font-weight: 700
+  line-height: 1
+
+.title
+  max-width: 190px
+  margin: 0
+  font-family: Raleway, sans-serif
+  font-size: 15px
+  line-height: 1.35
+  font-weight: 600
+  color: #30343a
+
+@media (max-width: 600px)
+  .itemContainer
+    height: 150px
+    
