@@ -1,31 +1,28 @@
-const yup = require('yup');
-
-const CREATE_CONRACT_VALIDATION_SCHEMA = yup.object({
-  name: yup.string().trim().min(2).max(20).required(),
-  body: yup
-    .string()
-    .trim()
-    .min(2)
-    .max(60, 'Максимум 60 символи для опису')
-    .matches(
-      /^(?![\s\S]*[[\]{}$~^<>`\\|])[\s\S]+$/,
-      'Опис містить заборонені спеціальні символи'
-    ),
-    date: yup.date().max(new Date())
-});
+const { tasksValidations } = require('../utils/validationSchemas');
 
 module.exports.validateTaskOnCreate = async (req, res, next) => {
-  const {body} = req;
-    try {
-    const validatedTask = await CREATE_CONRACT_VALIDATION_SCHEMA.validate(body)
+  const { body } = req;
+  // Якщо валідація пройшла то йдемо в контроллер
+  try {
+    const validatedTask =
+      await tasksValidations.CREATE_TASK_VALIDATION_SCHEMA.validate(body);
     req.body = validatedTask;
     next();
+  } catch (err) {
+    // Якщо валідація не пройшла - то йдемо в загальний обробник помилок (errorHandler.js)
 
-  } catch(err) {
-    res.status(422).send('Validation error')
+    next(err);
   }
 };
 
-module.exports.validateTaskOnUpdate = (req, res, next) => {
-  next();
+module.exports.validateTaskOnUpdate = async (req, res, next) => {
+  const { body } = req;
+  try {
+    const validatedTask =
+      await tasksValidations.UPDATE_TASK_VALIDATION_SCHEMA.validate(body);
+    req.body = validatedTask;
+    next();
+  } catch (err) {
+    next(err);
+  }
 };

@@ -1,6 +1,7 @@
 const express = require('express');
 const { tasksController } = require('./controllers');
-const {validation} = require('./middleware')
+const { validation, errorHandlers } = require('./middleware');
+
 
 const app = express();
 app.use(express.json());
@@ -21,7 +22,18 @@ app.get(
 app.get('/tasks', tasksController.getTasks);
 app.get('/tasks/:id', tasksController.getTask);
 app.post('/tasks', validation.validateTaskOnCreate, tasksController.createTask);
-app.patch('/tasks/:id', validation.validateTaskOnUpdate, tasksController.updateTask);
+app.patch(
+  '/tasks/:id',
+  validation.validateTaskOnUpdate,
+  tasksController.updateTask
+);
 app.delete('/tasks/:id', tasksController.deleteTask);
+
+// middleware який спрацьовує коли next повертається З ПОМИЛКОЮ
+// Важливо розташовувати вВ КІНЦІ всіх ендпоінтів
+// Експрес визначає його як помилковий, якщо в ньому колбек З 4 ПАРАМЕТРАМИ
+// Тому спочатку спрацьовує мідлвар на ендпоїнті і якщо там помилка - 
+// то перенаправляє сюди V а тут вони так само через next
+app.use(errorHandlers.validationErrorHandler, errorHandlers.errorsHandler);
 
 module.exports = app;

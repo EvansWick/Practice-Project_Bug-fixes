@@ -1,0 +1,1 @@
+module.exports.tasksValidations = require('./task.validate')
