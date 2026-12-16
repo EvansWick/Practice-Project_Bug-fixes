@@ -1,4 +1,5 @@
 const { tasksValidations } = require('../utils/validationSchemas');
+const {ERRORS_HANDLER_CONSTANTS:{MIDDLEWARE_FLAGS}} = require('../constants/index')
 
 module.exports.validateTaskOnCreate = async (req, res, next) => {
   const { body } = req;
@@ -10,6 +11,7 @@ module.exports.validateTaskOnCreate = async (req, res, next) => {
     next();
   } catch (err) {
     // Якщо валідація не пройшла - то йдемо в загальний обробник помилок (errorHandler.js)
+    err.middlewareFlag = MIDDLEWARE_FLAGS.TASKS_BODY_VALIDATION;
 
     next(err);
   }

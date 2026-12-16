@@ -1,10 +1,19 @@
-const { ValidationError } = require("yup");
+const { ValidationError } = require('yup');
+const {
+  ERRORS_HANDLER_CONSTANTS: { MIDDLEWARE_FLAGS },
+} = require('../constants/index');
 
 module.exports.validationErrorHandler = (err, req, res, next) => {
   if (err instanceof ValidationError) {
-    return res.status(422).send({ message: err.errors[0] });
+    switch (err.middlewareFlag) {
+      case MIDDLEWARE_FLAGS.TASKS_BODY_VALIDATION:
+        return res.status(422).send({ message: err.errors[0] });
+      case MIDDLEWARE_FLAGS.TASKS_PAGINATION:
+        return res.status(400).send({ message: err.errors[0] });
+      default:
+        next(err);
+    }
   }
-  console.log('err :>> ', err);
   next(err);
 };
 
@@ -13,7 +22,10 @@ module.exports.errorsHandler = (err, req, res, next) => {
     // Значення для перевірки чи вже відправлено відповідь
     return;
   }
-  console.log('err :>> ', err);
 
-  res.status(500).send('Server error');
+  const status = err.status || 500;
+  const message = err.message || 'Server error';
+  // console.log('err :>> ', err);
+
+  res.status(status).send(message);
 };
