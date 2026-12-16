@@ -1,6 +1,6 @@
 const express = require('express');
 const { tasksController } = require('./controllers');
-const { validation, errorHandlers } = require('./middleware');
+const { validation, errorHandlers, pagination } = require('./middleware');
 
 
 const app = express();
@@ -19,7 +19,7 @@ app.get(
   }
 );
 
-app.get('/tasks', tasksController.getTasks);
+app.get('/tasks',pagination.paginateMiddleware, tasksController.getTasks);
 app.get('/tasks/:id', tasksController.getTask);
 app.post('/tasks', validation.validateTaskOnCreate, tasksController.createTask);
 app.patch(
