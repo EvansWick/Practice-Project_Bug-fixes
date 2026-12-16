@@ -1,0 +1,1 @@
+module.exports.ERRORS_HANDLER_CONSTANTS = require('./errorsHandler.middlewareFlags')
