@@ -60,18 +60,23 @@ const tasks = [
 module.exports = tasks;
 
 class TasksDB {
-  count = 0;
-  tasks = [];
+  _count = 0;
+  _tasks = [];
+  _allTasksCount = 0;
   constructor (tasks) {
     tasks.forEach(t => this.createNewTask(t));
   }
 
-  getAllTasks = () => {
-    return this.tasks;
+  get totalTasks () {
+    return this._allTasksCount;
+  }
+
+  getAllTasks = (page, results) => {
+    return [...this._tasks].slice((page - 1) * results, page * results);
   };
 
   getTaskById = id => {
-    return this.tasks.find(t => t.id === id) ?? null;
+    return this._tasks.find(t => t.id === id) ?? null;
   };
 
   createNewTask = task => {
@@ -80,9 +85,10 @@ class TasksDB {
       body: null,
       date: fmt(now),
       ...task,
-      id: uuidv4(),
+      id: ++this._count,
     };
-    this.tasks.push(newTask);
+    this._tasks.push(newTask);
+    ++this._allTasksCount;
     return newTask;
   };
 
@@ -92,13 +98,13 @@ class TasksDB {
       return false;
     }
     const updatedTask = { ...oldTask, ...update, id };
-    this.tasks.push(updatedTask);
+    this._tasks.push(updatedTask);
     return updatedTask;
   };
 
   deleteTask = id => {
-    const tId = this.tasks.findIndex(t => t.id === id);
-    return tId === -1 ? null : this.tasks.splice(tId, 1)[0];
+    const tId = this._tasks.findIndex(t => t.id === id);
+    return tId === -1 ? null : this._tasks.splice(tId, 1)[0];
   };
 }
 
