@@ -86,6 +86,7 @@ class TasksDB {
       date: fmt(now),
       ...task,
       id: ++this._count,
+      isDone: false,
     };
     this._tasks.push(newTask);
     ++this._allTasksCount;
