@@ -1,4 +1,7 @@
 const yup = require('yup');
+const {format} = require('date-fns');
+
+const fmt = date => format(date, 'yyyy-MM-dd');
 
 const NAME_VALIDATION_SCHEMA = yup
   .string()
@@ -15,7 +18,7 @@ const BODY_VALIDATION_SCHEMA = yup
     'Опис містить заборонені спеціальні символи'
   );
 
-const DATE_VALIDATION_SCHEMA = yup.date().max(new Date());
+const DATE_VALIDATION_SCHEMA = yup.date().min(fmt(new Date()));
 
 module.exports.CREATE_TASK_VALIDATION_SCHEMA = yup.object({
   name: NAME_VALIDATION_SCHEMA.required(),
