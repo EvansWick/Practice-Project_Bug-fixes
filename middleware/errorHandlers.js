@@ -27,5 +27,5 @@ module.exports.errorsHandler = (err, req, res, next) => {
   const message = err.message || 'Server error';
   // console.log('err :>> ', err);
 
-  res.status(status).send(message);
+  res.status(status).send({message});
 };

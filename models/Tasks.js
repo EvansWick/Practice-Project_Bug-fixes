@@ -83,8 +83,8 @@ class TasksDB {
     const newTask = {
       name: 'unknown',
       body: null,
-      date: fmt(now),
       ...task,
+      date: task.date ? fmt(new Date(task.date)) : fmt(addDays(new Date(), 1)),
       id: ++this._count,
       isDone: false,
     };
